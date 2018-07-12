@@ -1,0 +1,15 @@
+{
+  "editor.tabSize": 4,
+  "prettier.tabWidth": 4,
+  "prettier.useTabs": true,
+  "eslint.alwaysShowStatus": true,
+  "eslint.options": {
+    "quotes": [
+      2,
+      "single",
+      {
+        "avoidEscape": true,
+      }
+    ]
+  }
+}
