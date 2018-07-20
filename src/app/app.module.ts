@@ -10,34 +10,25 @@ import { LoginComponent } from './login/login.component';
 import { RestangularModule, Restangular } from 'ngx-restangular';
 
 //////
-export function RestangularConfigFactory (RestangularProvider) {
+export function RestangularConfigFactory(RestangularProvider) {
   RestangularProvider.setBaseUrl('http://api.restngx.local/v1');
-  RestangularProvider.setDefaultHeaders({'Authorization': 'Bearer UDXPx-Xko0w4BRKajozCVy20X11MRZs1'});
+  RestangularProvider.setDefaultHeaders({ Authorization: 'Bearer UDXPx-Xko0w4BRKajozCVy20X11MRZs1' });
 }
-
 
 const appRoutes: Routes = [
   { path: 'login', component: LoginComponent },
-  {path:'home',component: HomeComponent},
-  { path:'' ,
+  { path: 'home', component: HomeComponent },
+  {
+    path: '',
     redirectTo: '/home',
     pathMatch: 'full'
- },
+  }
 ];
 
-
 @NgModule({
-  declarations: [
-    AppComponent,
-    HomeComponent,
-    LoginComponent
-  ],
-  imports: [
-    BrowserModule,
-    RouterModule.forRoot(appRoutes),
-    RestangularModule.forRoot(RestangularConfigFactory)
-  ],
+  declarations: [AppComponent, HomeComponent, LoginComponent],
+  imports: [BrowserModule, RouterModule.forRoot(appRoutes), RestangularModule.forRoot(RestangularConfigFactory)],
   providers: [],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}
