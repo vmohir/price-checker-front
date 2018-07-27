@@ -1,0 +1,27 @@
+{
+    "data" : [ {
+        "name": "firstproduct",
+        "url" : "firsturl",
+        "price" : 1000,
+        "unit" : "firstunit"
+      },
+      {
+        "name": "secondproduct",
+        "url" : "secondurl",
+        "price" : 2000,
+        "unit" : "secondunit"
+      },
+      {
+        "name": "thirdproduct",
+        "url" : "thirdurl",
+        "price" : 3000,
+        "unit" : "thirdunit"
+      } ,
+      {
+        "name": "fourthproduct",
+        "url" : "fourthurl",
+        "price" : 4000,
+        "unit" : "fourthunit"
+      }
+    ]
+}
