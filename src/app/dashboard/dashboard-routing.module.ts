@@ -5,9 +5,9 @@ import {DashboardComponent} from './dashboard.component';
 
 
 const routes: Routes = [
-  { path: 'newproduct',
-    component: NewproductComponent
- },
+//  { path: 'newproduct',
+  //  component: NewproductComponent
+// },
  {
    path: 'dashboard',
    component: DashboardComponent

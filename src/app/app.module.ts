@@ -21,7 +21,7 @@ export function RestangularConfigFactory(RestangularProvider) {
   declarations: [AppComponent, HomeComponent, LoginComponent],
   imports: [BrowserModule, HttpClientModule,
     RestangularModule.forRoot(RestangularConfigFactory), FormsModule,
-    , DashboardModule, AppRoutingModule],
+    DashboardModule, AppRoutingModule],
   providers: [],
   bootstrap: [AppComponent]
 })

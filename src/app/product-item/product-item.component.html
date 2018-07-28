@@ -1,6 +1,11 @@
-<p>
-  <li><a >{{myitem.name}}</a></li>
-  <li>{{myitem.url}}</li>
-  <li>{{myitem.price}}</li>
-  <li>{{myitem.unit}}</li>
-</p>
+<div>
+  <button (click)="toggle()">{{myitem.name}}</button>
+  <div *ngIf="show">
+    <ul>
+        <li>{{myitem.url}}</li>
+        <li>{{myitem.price}}</li>
+        <li>{{myitem.unit}}</li>      
+    </ul>
+  </div>
+</div>
+  

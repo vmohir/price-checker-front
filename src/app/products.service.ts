@@ -21,12 +21,7 @@ export class ProductsService {
      }));
     }
 
-    addItem (item: Item): Observable<Item> {
-      return this.rest.one('data').put(item);
+    addItem (url: string): Observable<string> {
+      return this.rest.all('data').post({newurl: url});
     }
-/*
-    pushin(item: Item): void {
-      this.prlist.push(item);
-      console.log(this.prlist);
-    }*/
-}
+  }

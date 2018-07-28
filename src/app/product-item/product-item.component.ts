@@ -8,9 +8,13 @@ import {Item} from '../item';
 })
 export class ProductItemComponent implements OnInit {
   @Input() myitem: Item;
+  public show = false;
   constructor() { }
 
   ngOnInit() {
+  }
+  toggle(): void {
+   this.show = !this.show;
   }
 
 }

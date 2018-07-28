@@ -12,13 +12,8 @@ export class NewproductComponent implements OnInit {
 
   ngOnInit() {
   }
-  add(urlname: string): void {
-    const temp: Item = {name: 'test' , url: urlname , price: 2000 , unit: 'test' } as Item;
-   // this.productservice.addItem(temp).subscribe(this.productservice.pushin(item));
-   // deletable
-   console.log('seffdds');
-   console.log(temp);
-   this.productservice.addItem(temp).subscribe(value => console.log(value));
+  add(url: string): void {
+   this.productservice.addItem(url).subscribe(value => console.log(value));
   }
 }
 

@@ -1,15 +1,15 @@
 
 
 <div>
-  <nav>
-    <a routerLink="/newproduct" >Add New Product</a>
-  </nav>
   <body>
+    <h3>Your Products</h3>
     <ul>
       <li *ngFor="let item of items">
         <app-product-item [myitem]="item"></app-product-item>
       </li>
     </ul>
+    <h4>add new product</h4>
+    <app-newproduct></app-newproduct>
   </body>
           
 </div>
