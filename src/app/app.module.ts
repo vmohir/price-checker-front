@@ -1,7 +1,7 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import {HttpClientModule} from '@angular/common/http/';
-import {FormsModule} from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http/';
+import { FormsModule } from '@angular/forms';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './login/login.component';
@@ -16,12 +16,16 @@ export function RestangularConfigFactory(RestangularProvider) {
   // RestangularProvider.setDefaultHeaders({ Authorization: 'Bearer UDXPx-Xko0w4BRKajozCVy20X11MRZs1' });
 }
 
-
 @NgModule({
   declarations: [AppComponent, HomeComponent, LoginComponent],
-  imports: [BrowserModule, HttpClientModule,
-    RestangularModule.forRoot(RestangularConfigFactory), FormsModule,
-    DashboardModule, AppRoutingModule],
+  imports: [
+    BrowserModule,
+    HttpClientModule,
+    RestangularModule.forRoot(RestangularConfigFactory),
+    FormsModule,
+    DashboardModule,
+    AppRoutingModule
+  ],
   providers: [],
   bootstrap: [AppComponent]
 })

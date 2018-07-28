@@ -8,7 +8,7 @@ const routes: Routes = [
   //  component: NewproductComponent
   // },
   {
-    path: 'dashboard',
+    path: 'dashboard2',
     component: DashboardComponent
   }
 ];
