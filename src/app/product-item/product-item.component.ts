@@ -1,5 +1,5 @@
-import { Component, OnInit , Input} from '@angular/core';
-import {Item} from '../item';
+import { Component, OnInit, Input } from '@angular/core';
+import { ProductItem } from '../interfaces';
 
 @Component({
   selector: 'app-product-item',
@@ -7,14 +7,12 @@ import {Item} from '../item';
   styleUrls: ['./product-item.component.scss']
 })
 export class ProductItemComponent implements OnInit {
-  @Input() myitem: Item;
+  @Input() myitem: ProductItem;
   public show = false;
-  constructor() { }
+  constructor() {}
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
   toggle(): void {
-   this.show = !this.show;
+    this.show = !this.show;
   }
-
 }

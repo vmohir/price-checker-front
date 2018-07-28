@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ProductsService } from '../services/products.service';
-import { Item } from '../item';
+import { ProductItem } from '../interfaces';
 @Component({
   selector: 'app-newproduct',
   templateUrl: './newproduct.component.html',

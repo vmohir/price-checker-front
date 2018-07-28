@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { Restangular } from 'ngx-restangular';
-import { Item } from '../item';
+import { ProductItem } from '../interfaces';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -10,7 +10,7 @@ import { Observable } from 'rxjs';
 export class ProductsService {
   prlist: any;
   constructor(private rest: Restangular) {}
-  getItems(): Observable<Item[]> {
+  getItems(): Observable<ProductItem[]> {
     return this.rest
       .one('data')
       .getList()
