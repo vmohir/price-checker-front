@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ProductsService } from '../products.service';
-import {Item} from '../item';
+import { ProductsService } from '../services/products.service';
+import { Item } from '../item';
 
 @Component({
   selector: 'app-dashboard',
@@ -9,14 +9,13 @@ import {Item} from '../item';
 })
 export class DashboardComponent implements OnInit {
   items: Item[];
-  constructor(private productservice: ProductsService) { }
+  constructor(private productservice: ProductsService) {}
 
   ngOnInit() {
     this.getitems();
   }
   getitems(): void {
-     this.productservice.getItems().subscribe(itemss => this.items = itemss);
+    this.productservice.getItems().subscribe(itemss => (this.items = itemss));
     // this.productservice.getItems().subscribe();
   }
-
 }
