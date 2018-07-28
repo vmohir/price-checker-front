@@ -5,15 +5,10 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
   providedIn: 'root'
 })
 export class AuthService {
-
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) {}
 
   login(user) {
     console.log(user);
-    this.http.post('http://localhost:8000/api/user/login', user)
-      .subscribe((data: any) => {
-        console.log(data);
-      });
+    return this.http.post('http://localhost:8000/api/user/login', user);
   }
 }
