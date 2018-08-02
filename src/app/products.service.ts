@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { map} from 'rxjs/operators';
 import { Restangular} from 'ngx-restangular';
 import {Item} from './item';
-import { Observable } from 'rxjs';
+import { Observable, Subject} from 'rxjs';
 
 
 
@@ -13,6 +13,8 @@ export class ProductsService {
   prlist: any;
   constructor(private rest: Restangular) {
    }
+   private deleteitemsource = new Subject<Item> ();
+   itemdelete$ = this.deleteitemsource.asObservable();
    getItems(): Observable<Item[]> {
      return this.rest.one('data')
      .getList().pipe(map( prlist => {
@@ -23,5 +25,12 @@ export class ProductsService {
 
     addItem (url: string): Observable<string> {
       return this.rest.all('data').post({newurl: url});
+    }
+
+    deletefromserver (item: Item): Observable<any> {
+      return this.rest.all('data').remove(item);
+    }
+    deletefromdashboard(item: Item) {
+      this.deleteitemsource.next(item);
     }
   }
