@@ -16,7 +16,6 @@ export function RestangularConfigFactory(RestangularProvider) {
   // RestangularProvider.setDefaultHeaders({ Authorization: 'Bearer UDXPx-Xko0w4BRKajozCVy20X11MRZs1' });
 }
 
-
 @NgModule({
   declarations: [AppComponent, HomeComponent, LoginComponent],
   imports: [BrowserModule, HttpClientModule, BrowserAnimationsModule,

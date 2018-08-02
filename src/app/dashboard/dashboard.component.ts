@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ProductsService } from '../products.service';
-import {Item} from '../item';
+import { ProductsService } from '../services/products.service';
+import { ProductItem } from '../interfaces';
 
 @Component({
   selector: 'app-dashboard',
@@ -8,7 +8,7 @@ import {Item} from '../item';
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
-  items: Item[];
+  items: ProductItem[];
   constructor(private productservice: ProductsService) {
     productservice.itemdelete$.subscribe(item => {
       this.items.splice(this.items.indexOf(item), 1);
@@ -21,5 +21,4 @@ export class DashboardComponent implements OnInit {
   getitems(): void {
      this.productservice.getItems().subscribe(itemss => this.items = itemss);
   }
-
 }

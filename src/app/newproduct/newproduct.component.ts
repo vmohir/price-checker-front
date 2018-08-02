@@ -1,19 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { ProductsService} from '../products.service';
-import { Item} from '../item';
+import { ProductsService } from '../services/products.service';
+import { ProductItem } from '../interfaces';
 @Component({
   selector: 'app-newproduct',
   templateUrl: './newproduct.component.html',
   styleUrls: ['./newproduct.component.scss']
 })
 export class NewproductComponent implements OnInit {
+  constructor(private productservice: ProductsService) {}
 
-  constructor(private productservice: ProductsService ) { }
-
-  ngOnInit() {
-  }
+  ngOnInit() {}
   add(url: string): void {
-   this.productservice.addItem(url).subscribe(value => console.log(value));
+    this.productservice.addItem(url).subscribe(value => console.log(value));
   }
 }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AuthService } from '../auth.service';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -7,11 +7,9 @@ import { AuthService } from '../auth.service';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
+  constructor(private authService: AuthService) {}
 
-  constructor(private authService: AuthService) { }
-
-  ngOnInit() {
-  }
+  ngOnInit() {}
 
   user = {
     email: '',
@@ -19,6 +17,11 @@ export class LoginComponent implements OnInit {
   };
 
   onSubmit(): void {
-    this.authService.login(this.user);
+    this.authService.login(this.user).subscribe(
+      data => {
+        console.log(data);
+      },
+      error => console.error(error)
+    );
   }
 }
