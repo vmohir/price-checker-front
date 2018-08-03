@@ -30,7 +30,9 @@ export class ProductsService {
   }
 
   deletefromserver (item: ProductItem): Observable<any> {
-    return this.rest.all('data').remove(item);
+    const url = JSON.stringify(item);
+    return this.rest.one('data').remove(url);
+    //////// ????????????????
   }
   deletefromdashboard(item: ProductItem) {
     this.deleteitemsource.next(item);

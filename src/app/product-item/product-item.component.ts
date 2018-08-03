@@ -20,7 +20,8 @@ export class ProductItemComponent implements OnInit {
     this.show = !this.show;
   }
   delete(): void {
-     this.productservice.deletefromserver(this.myitem).subscribe();
-     this.productservice.deletefromdashboard(this.myitem);
+     this.productservice.deletefromserver(this.myitem)
+     .subscribe((response) => {
+       this.productservice.deletefromdashboard(this.myitem); } );
    }
 }
