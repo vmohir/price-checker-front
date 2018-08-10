@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { AuthService } from '../services/auth.service';
+
+export type NavMenu = 'login' | 'register';
 
 @Component({
   selector: 'app-login',
@@ -7,21 +8,21 @@ import { AuthService } from '../services/auth.service';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
-  constructor(private authService: AuthService) {}
+  current: NavMenu = 'login';
+
+  get showLogin() {
+    return this.current === 'login';
+  }
+
+  get showRegister() {
+    return this.current === 'register';
+  }
+
+  toggleForm(form: NavMenu) {
+    this.current = form;
+  }
+
+  constructor() {}
 
   ngOnInit() {}
-
-  user = {
-    email: '',
-    password: ''
-  };
-
-  onSubmit(): void {
-    this.authService.login(this.user).subscribe(
-      data => {
-        console.log(data);
-      },
-      error => console.error(error)
-    );
-  }
 }

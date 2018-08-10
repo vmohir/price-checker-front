@@ -2,20 +2,15 @@
   <div class="jumbotron">
     <h1>Welcome to Price Checker</h1>
   </div>
-  <div class="container">
-    <h1>Login</h1>
-    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" class="form-control" id="email" required email [(ngModel)]="user.email" name="email">
-      </div>
 
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" class="form-control" id="password" required minlength="6" [(ngModel)]="user.password" name="password">
-      </div>
+  <nav>
+    <a (click)="toggleForm('login')">Login</a>
+    <a (click)="toggleForm('register')">Register</a>
+  </nav>
 
-      <button type="submit" class="btn btn-success" [disabled]="!loginForm.form.valid">Submit</button>
-    </form>
-  </div>
+
+  <app-loginform *ngIf="showLogin"></app-loginform>
+
+  <app-register *ngIf="showRegister"></app-register>
+
 </div>

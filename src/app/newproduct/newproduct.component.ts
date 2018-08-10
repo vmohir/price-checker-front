@@ -14,9 +14,3 @@ export class NewproductComponent implements OnInit {
     this.productservice.addItem(url).subscribe(value => console.log(value));
   }
 }
-
-/*
-const newHero: Hero = { name } as Hero;
-this.heroesService.addHero(newHero)
-  .subscribe(hero => this.heroes.push(hero));
-*/

@@ -3,32 +3,58 @@ import { NgModule } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http/';
 import { SimpleNotificationsModule } from 'angular2-notifications';
 import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './login/login.component';
 import { RestangularModule, Restangular } from 'ngx-restangular';
-import { MatButtonModule, MatCheckboxModule } from '@angular/material';
+import { MatButtonModule } from '@angular/material';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { AppRoutingModule } from './app-routing.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { RegisterComponent } from './register/register.component';
+import { LoginformComponent } from './loginform/loginform.component';
 export function RestangularConfigFactory(RestangularProvider) {
   RestangularProvider.setBaseUrl('http://localhost:3000');
-  // RestangularProvider.setDefaultHeaders({ Authorization: 'Bearer UDXPx-Xko0w4BRKajozCVy20X11MRZs1' });
+  RestangularProvider.addFullRequestInterceptor(
+    (element, operation, path, url, headers, params) => {
+      const bearerToken = JSON.parse(localStorage.getItem('currentUser'));
+      return {
+        headers: Object.assign({}, headers, {
+          Authorization: `Bearer ${bearerToken}`
+        })
+      };
+    }
+  );
 }
 
 @NgModule({
-  declarations: [AppComponent, HomeComponent, LoginComponent],
+  declarations: [
+    AppComponent,
+    HomeComponent,
+    LoginComponent,
+    RegisterComponent,
+    LoginformComponent
+  ],
   imports: [
     BrowserModule,
     HttpClientModule,
     BrowserAnimationsModule,
-    MatButtonModule,
-    MatCheckboxModule,
     SimpleNotificationsModule.forRoot(),
     RestangularModule.forRoot(RestangularConfigFactory),
     FormsModule,
+    ReactiveFormsModule,
     DashboardModule,
-    AppRoutingModule
+    AppRoutingModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSelectModule
   ],
   providers: [],
   bootstrap: [AppComponent]

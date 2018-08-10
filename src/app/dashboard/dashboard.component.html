@@ -1,10 +1,12 @@
 <div>
-
+  <header>
+    <app-header></app-header>
+  </header>
   <div>
     <h3>Your Products</h3>
     <ul>
-      <li *ngFor="let item of items">
-        <app-product-item [myitem]="item"></app-product-item>
+      <li *ngFor='let item of items'>
+        <app-product-item [myitem]='item'></app-product-item>
       </li>
     </ul>
     <h4>add new product</h4>

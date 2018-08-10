@@ -7,4 +7,9 @@ import { Component, NgModule } from '@angular/core';
 })
 export class AppComponent {
   title = 'app';
+  public options = {
+    timeout: 4000,
+    pauseOnHover: true,
+    clickToClose: true
+  };
 }

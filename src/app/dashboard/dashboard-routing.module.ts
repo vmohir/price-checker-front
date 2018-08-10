@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { NewproductComponent } from '../newproduct/newproduct.component';
 import { DashboardComponent } from './dashboard.component';
+import { AuthguardService } from '../services/authguard.service';
 
 const routes: Routes = [
   //  { path: 'newproduct',
@@ -9,7 +10,8 @@ const routes: Routes = [
   // },
   {
     path: 'dashboard',
-    component: DashboardComponent
+    component: DashboardComponent,
+  //  canActivate: [AuthguardService]
   }
 ];
 

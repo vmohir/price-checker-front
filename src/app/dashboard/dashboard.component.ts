@@ -13,12 +13,12 @@ export class DashboardComponent implements OnInit {
     productservice.itemdelete$.subscribe(item => {
       this.items.splice(this.items.indexOf(item), 1);
     });
-   }
+  }
 
   ngOnInit() {
     this.getitems();
   }
   getitems(): void {
-     this.productservice.getItems().subscribe(itemss => this.items = itemss);
+    this.productservice.getItems().subscribe(itemss => (this.items = itemss));
   }
 }
