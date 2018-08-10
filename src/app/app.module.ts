@@ -18,34 +18,27 @@ import { DashboardModule } from './dashboard/dashboard.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RegisterComponent } from './register/register.component';
 import { LoginformComponent } from './loginform/loginform.component';
-export function RestangularConfigFactory(RestangularProvider) {
+import { AuthService } from './services/auth.service';
+export function RestangularConfigFactory(RestangularProvider, authService) {
   RestangularProvider.setBaseUrl('http://localhost:3000');
-  RestangularProvider.addFullRequestInterceptor(
-    (element, operation, path, url, headers, params) => {
-      const bearerToken = JSON.parse(localStorage.getItem('currentUser'));
-      return {
-        headers: Object.assign({}, headers, {
-          Authorization: `Bearer ${bearerToken}`
-        })
-      };
-    }
-  );
+  RestangularProvider.addFullRequestInterceptor((element, operation, path, url, headers, params) => {
+    const bearerToken = authService.getBearerToken();
+    return {
+      headers: Object.assign({}, headers, {
+        Authorization: `Bearer ${bearerToken}`
+      })
+    };
+  });
 }
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    HomeComponent,
-    LoginComponent,
-    RegisterComponent,
-    LoginformComponent
-  ],
+  declarations: [AppComponent, HomeComponent, LoginComponent, RegisterComponent, LoginformComponent],
   imports: [
     BrowserModule,
     HttpClientModule,
     BrowserAnimationsModule,
     SimpleNotificationsModule.forRoot(),
-    RestangularModule.forRoot(RestangularConfigFactory),
+    RestangularModule.forRoot([AuthService], RestangularConfigFactory),
     FormsModule,
     ReactiveFormsModule,
     DashboardModule,
