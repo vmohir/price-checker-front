@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class TokenService {
-  public _refreshToken: string;
+  private _refreshToken: string;
   get refreshToken(): string {
     // console.log(this._refreshToken, localStorage.getItem('refresh_token'));
     if (this._refreshToken) {

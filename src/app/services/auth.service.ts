@@ -14,19 +14,20 @@ export class AuthService {
     return this.http.post<any>('http://localhost:8000/api/user/login', user).pipe(
       map(usertoken => {
         if (usertoken && usertoken.token) {
-          localStorage.setItem('currentUser', JSON.stringify(usertoken));
+          this.token.accessToken = usertoken.token;
+          // this.token.refreshToken = usertoken.refreshToken;
         }
         return usertoken;
       })
     );
   }
   register(user) {
-    console.log(user);
+    // console.log(user);
     return this.http.post('http://localhost:8000/api/user/register', user);
   }
 
   logout() {
-    localStorage.removeItem('currentUser');
+    localStorage.clear();
   }
 
   getBearerToken() {
