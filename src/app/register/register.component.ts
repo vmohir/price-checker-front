@@ -1,9 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  Validators
-} from '@angular/forms';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { NotificationsService } from 'angular2-notifications';
 import { AuthService } from '../services/auth.service';
 
@@ -15,10 +11,7 @@ import { AuthService } from '../services/auth.service';
 export class RegisterComponent implements OnInit {
   name = new FormControl('', [Validators.required]);
   email = new FormControl('', [Validators.required, Validators.email]);
-  password = new FormControl('', [
-    Validators.required,
-    Validators.minLength(6)
-  ]);
+  password = new FormControl('', [Validators.required, Validators.minLength(6)]);
   registerForm = this.fb.group({
     name: this.name ,
     email: this.email,
@@ -33,11 +26,7 @@ export class RegisterComponent implements OnInit {
         : '';
   }
   passwordErrorMessage() {
-    return this.password.hasError('required')
-      ? 'Password is Required'
-      : this.password.invalid
-        ? 'Weak Password'
-        : '';
+    return this.password.hasError('required') ? 'Password is Required' : this.password.invalid ? 'Weak Password' : '';
   }
   onSubmit(): void {
     this.authService
@@ -52,8 +41,7 @@ export class RegisterComponent implements OnInit {
         },
         error => console.error(error)
       );
-  }
+    }
   ngOnInit() {}
-  constructor(private authService: AuthService, private fb: FormBuilder
-  , private notif: NotificationsService) {}
+  constructor(private authService: AuthService, private fb: FormBuilder, private notif: NotificationsService) {}
 }

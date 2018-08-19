@@ -1,15 +1,15 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { map } from 'rxjs/operators';
+import { TokenService } from './token.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private token: TokenService) {}
 
   login(femail, fpassword) {
-
     return this.http
       .post<any>('http://localhost:8000/api/user/login', {
         email: femail,
@@ -18,7 +18,8 @@ export class AuthService {
       .pipe(
         map(usertoken => {
           if (usertoken && usertoken.token) {
-            localStorage.setItem('currentUser', JSON.stringify(usertoken));
+            this.token.accessToken = usertoken.token;
+            // this.token.refreshToken = usertoken.refreshToken;
           }
           return usertoken;
         })
@@ -33,6 +34,10 @@ export class AuthService {
   }
 
   logout() {
-    localStorage.removeItem('currentUser');
+    localStorage.clear();
+  }
+
+  getBearerToken() {
+    return this.token.accessToken;
   }
 }
