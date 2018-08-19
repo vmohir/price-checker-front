@@ -3,9 +3,12 @@
         <h1>Register</h1>
     </div>
     <form (ngSubmit)="onSubmit()" class="form-group">
+        <mat-form-field class="form-full-width">
+                <input matInput placeholder="Enter your name" name="name" [formControl]="name" required>
+        </mat-form-field>
 
         <mat-form-field class="form-full-width">
-            <input matInput placeholder="Enter your email" name="email" [formControl]="email" required>
+            <input matInput placeholder="Enter your email" type="email" name="email" [formControl]="email" required>
             <mat-error *ngIf="email.invalid">{{emailErrorMessage()}}</mat-error>
         </mat-form-field>
         <mat-form-field class="form-full-width">

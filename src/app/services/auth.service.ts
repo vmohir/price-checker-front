@@ -8,10 +8,13 @@ import { map } from 'rxjs/operators';
 export class AuthService {
   constructor(private http: HttpClient) {}
 
-  login(user) {
-    console.log(user);
+  login(femail, fpassword) {
+
     return this.http
-      .post<any>('http://localhost:8000/api/user/login', user)
+      .post<any>('http://localhost:8000/api/user/login', {
+        email: femail,
+        password: fpassword
+      })
       .pipe(
         map(usertoken => {
           if (usertoken && usertoken.token) {
@@ -21,9 +24,12 @@ export class AuthService {
         })
       );
   }
-  register(user) {
-    console.log(user);
-    return this.http.post('http://localhost:8000/api/user/register', user);
+  register(fname, femail, fpassword) {
+    return this.http.post<any>('http://localhost:8000/api/user/register', {
+      name: fname,
+      email: femail,
+      password: fpassword
+    });
   }
 
   logout() {

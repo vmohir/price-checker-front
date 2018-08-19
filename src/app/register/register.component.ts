@@ -13,12 +13,14 @@ import { AuthService } from '../services/auth.service';
   styleUrls: ['./register.component.scss']
 })
 export class RegisterComponent implements OnInit {
+  name = new FormControl('', [Validators.required]);
   email = new FormControl('', [Validators.required, Validators.email]);
   password = new FormControl('', [
     Validators.required,
     Validators.minLength(6)
   ]);
   registerForm = this.fb.group({
+    name: this.name ,
     email: this.email,
     password: this.password
   });
@@ -39,11 +41,11 @@ export class RegisterComponent implements OnInit {
   }
   onSubmit(): void {
     this.authService
-      .register(JSON.stringify(this.registerForm.value))
+      .register(this.name, this.email, this.password)
       .subscribe(
         data => {
           this.authService
-            .login(JSON.stringify(this.registerForm.value))
+            .login(this.email, this.password )
             .subscribe(data2 => {
               console.log(JSON.stringify(this.registerForm.value));
             });

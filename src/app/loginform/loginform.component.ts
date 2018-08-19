@@ -1,5 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../services/auth.service';
+import {
+  FormBuilder,
+  FormControl,
+  Validators
+} from '@angular/forms';
+import { NotificationsService } from 'angular2-notifications';
 
 @Component({
   selector: 'app-loginform',
@@ -7,20 +13,40 @@ import { AuthService } from '../services/auth.service';
   styleUrls: ['./loginform.component.scss']
 })
 export class LoginformComponent implements OnInit {
-  user = {
-    email: '',
-    password: ''
-  };
-
-  constructor(private authService: AuthService) {}
-
-  ngOnInit() {}
-  onSubmit(): void {
-    this.authService.login(this.user).subscribe(
-      data => {
-        console.log(data);
-      },
-      error => console.error(error)
-    );
+  email = new FormControl('', [Validators.required, Validators.email]);
+  password = new FormControl('', [
+    Validators.required,
+    Validators.minLength(6)
+  ]);
+  registerForm = this.fb.group({
+    email: this.email,
+    password: this.password
+  });
+  hide = true;
+  emailErrorMessage() {
+    return this.email.hasError('required')
+      ? 'Email is Required'
+      : this.email.hasError('email')
+        ? 'Not a valid email'
+        : '';
   }
+  passwordErrorMessage() {
+    return this.password.hasError('required')
+      ? 'Password is Required'
+      : this.password.invalid
+        ? 'Weak Password'
+        : '';
+  }
+  onSubmit(): void {
+    this.authService
+      .login(this.email, this.password)
+      .subscribe(
+        data => {console.log('sent!');
+        },
+        error => console.error(error)
+      );
+  }
+  ngOnInit() {}
+  constructor(private authService: AuthService, private fb: FormBuilder
+  , private notif: NotificationsService) {}
 }

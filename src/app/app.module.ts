@@ -19,7 +19,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RegisterComponent } from './register/register.component';
 import { LoginformComponent } from './loginform/loginform.component';
 export function RestangularConfigFactory(RestangularProvider) {
-  RestangularProvider.setBaseUrl('http://localhost:3000');
+  RestangularProvider.setBaseUrl('http://localhost:8000');
   RestangularProvider.addFullRequestInterceptor(
     (element, operation, path, url, headers, params) => {
       const bearerToken = JSON.parse(localStorage.getItem('currentUser'));
