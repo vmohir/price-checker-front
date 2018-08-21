@@ -15,7 +15,7 @@ export class ProductsService {
 
   getItems(): Observable<ProductItem[]> {
     return this.rest
-      .one('data')
+      .one('api/product/getlist')
       .getList()
       .pipe(
         map(prlist => {
@@ -26,13 +26,11 @@ export class ProductsService {
   }
 
   addItem(url: string): Observable<string> {
-    return this.rest.all('data').post({ newurl: url });
+    return this.rest.all('api/product/add').post({ url: url });
   }
 
   deletefromserver (item: ProductItem): Observable<any> {
-    const url = JSON.stringify(item);
-    return this.rest.one('data').remove(url);
-    //////// ????????????????
+    return this.rest.one('api/product/delete').remove({ id: item.id});
   }
   deletefromdashboard(item: ProductItem) {
     this.deleteitemsource.next(item);

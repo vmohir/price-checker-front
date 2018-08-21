@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../services/auth.service';
+import { Router} from '@angular/router';
 import {
   FormBuilder,
   FormControl,
@@ -39,14 +40,15 @@ export class LoginformComponent implements OnInit {
   }
   onSubmit(): void {
     this.authService
-      .login(this.email, this.password)
+      .login(this.email.value, this.password.value)
       .subscribe(
         data => {console.log('sent!');
+        this.router.navigate(['./dashboard']);
         },
         error => console.error(error)
       );
   }
   ngOnInit() {}
   constructor(private authService: AuthService, private fb: FormBuilder
-  , private notif: NotificationsService) {}
+  , private notif: NotificationsService, private router: Router) {}
 }

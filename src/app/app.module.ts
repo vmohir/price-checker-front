@@ -20,7 +20,7 @@ import { RegisterComponent } from './register/register.component';
 import { LoginformComponent } from './loginform/loginform.component';
 import { AuthService } from './services/auth.service';
 export function RestangularConfigFactory(RestangularProvider, authService) {
-  RestangularProvider.setBaseUrl('http://localhost:3000');
+  RestangularProvider.setBaseUrl('http://localhost:8000');
   RestangularProvider.addFullRequestInterceptor((element, operation, path, url, headers, params) => {
     const bearerToken = authService.getBearerToken();
     return {
@@ -29,7 +29,15 @@ export function RestangularConfigFactory(RestangularProvider, authService) {
       })
     };
   });
+  RestangularProvider.addResponseInterceptor((data, operation, what, url, response) => {
+    if (operation === 'getList') {
+      return data.data;
+    }
+    return data;
+  });
+
 }
+
 
 @NgModule({
   declarations: [AppComponent, HomeComponent, LoginComponent, RegisterComponent, LoginformComponent],
