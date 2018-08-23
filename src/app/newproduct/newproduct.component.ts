@@ -1,16 +1,49 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
 import { ProductsService } from '../services/products.service';
-import { ProductItem } from '../interfaces';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+
+export interface DialogData {
+  url: string;
+}
 @Component({
   selector: 'app-newproduct',
   templateUrl: './newproduct.component.html',
   styleUrls: ['./newproduct.component.scss']
 })
 export class NewproductComponent implements OnInit {
-  constructor(private productservice: ProductsService) {}
-
+  constructor(
+    private productservice: ProductsService,
+    public dialog: MatDialog
+  ) {}
+  url: string;
   ngOnInit() {}
-  add(url: string): void {
-    this.productservice.addItem(url).subscribe(value => console.log(value));
+
+  openNewproduct(): void {
+    const dialogRef = this.dialog.open(NewproductDialogComponent, {
+      width: '300px',
+      data: { url: this.url }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log(result);
+      this.productservice.addItem(result).subscribe(value => {
+        console.log(value);
+      });
+    });
+  }
+}
+
+@Component({
+  selector: 'app-newproduct-dialog',
+  templateUrl: './newproductdialog.component.html'
+})
+export class NewproductDialogComponent {
+  constructor(
+    public dialogRef: MatDialogRef<NewproductDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: DialogData
+  ) {}
+
+  CancleClick(): void {
+    this.dialogRef.close();
   }
 }

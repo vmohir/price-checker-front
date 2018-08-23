@@ -1,11 +1,57 @@
-<div>
-  <button (click)="toggle()">{{myitem.name}}</button>
-  <button (click)="delete()">delete</button>
+<div class="container">
+
+  <div class="row">
+    <div class="col ">
+      <h4><b>{{myitem.url}}</b> </h4>
+      <div class="row">
+        <div class="col">
+          <a href="myitem.url">Link</a>
+        </div>
+        <div class="col">
+        </div>
+      </div>
+    </div>
+    <div class="col-6">
+      <table class="table table-sm">
+        <thead>
+          <tr>
+            <th>current</th>
+            <th>1 month</th>
+            <th>3 month </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{myitem.price}}</td>
+            <td> 0.8% </td>
+            <td> 5% </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col ">
+      <button class="float-right" mat-raised-button color="primary" (click)="toggle()">more detail</button>
+    </div>
+  </div>
+
   <div *ngIf="show">
-    <ul>
-      <li>{{myitem.url}}</li>
-      <li>{{myitem.price}}</li>
-      <li>{{myitem.unit}}</li>
-    </ul>
+    <mat-card class="card">
+      <div class="row">
+        <div class="col-4">
+          <img class="fluid-image" mat-card-image src="https://material.angular.io/assets/img/examples/shiba2.jpg">
+        </div>
+        <div class="col">
+          <mat-card-content>
+            <p>
+              MORE DETAILS
+            </p>
+            <mat-card-actions>
+              <button mat-raised-button color="danger" (click)="delete()">delete</button>
+            </mat-card-actions>
+
+          </mat-card-content>
+        </div>
+      </div>
+    </mat-card>
   </div>
 </div>

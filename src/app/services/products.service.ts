@@ -25,7 +25,7 @@ export class ProductsService {
       );
   }
 
-  addItem(url: string): Observable<string> {
+  addItem(url: string): Observable<any> {
     return this.rest.all('api/product/add').post({ url: url });
   }
 
