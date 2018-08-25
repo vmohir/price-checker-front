@@ -1,10 +1,12 @@
-<div mat-dialog-content>
-  <p>Add New Product' Url</p>
-  <mat-form-field>
-    <input matInput [(ngModel)]="data.url">
-  </mat-form-field>
-</div>
-<div mat-dialog-actions>
-  <button mat-button (click)="CancleClick()">Cancle</button>
-  <button mat-button [mat-dialog-close]="data.url" cdkFocusInitial>Ok</button>
+<div class="new-product bg-light">
+    <div mat-dialog-content>
+        <h5 style="margin-top:20px; padding-left: 20px;">please enter URL of New Product </h5>
+        <mat-form-field style="width:500px; margin:40px;">
+          <input style=" width:100%" placeholder="https://" matInput [(ngModel)]="data.url">
+        </mat-form-field>
+      </div>
+      <div class="float-right" mat-dialog-actions>
+        <button mat-button (click)="CancleClick()">Cancle</button>
+        <button mat-button [mat-dialog-close]="data.url" cdkFocusInitial>Ok</button>
+      </div>
 </div>

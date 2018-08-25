@@ -20,7 +20,7 @@ export class NewproductComponent implements OnInit {
 
   openNewproduct(): void {
     const dialogRef = this.dialog.open(NewproductDialogComponent, {
-      width: '300px',
+      width: '700px',
       data: { url: this.url }
     });
 

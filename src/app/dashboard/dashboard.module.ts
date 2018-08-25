@@ -14,9 +14,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import {MatCardModule} from '@angular/material/card';
 import {MatDialogModule} from '@angular/material/dialog';
+import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, DashboardRoutingModule,  MatInputModule,
+  imports: [CommonModule, BrowserModule, BrowserAnimationsModule, FormsModule, DashboardRoutingModule,  MatInputModule,
     MatFormFieldModule,
     MatButtonModule,
     MatIconModule,

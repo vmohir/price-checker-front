@@ -1,4 +1,44 @@
-img {
-    width: 100%;
-    padding:10px;
+
+
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  width: 400px;
+  text-align: center;
+  font-family: arial;
+}
+
+
+
+.price {
+  font-size: 22px;
+}
+.pre-price {
+  color: grey;
+  font-size: 15px;
+}
+.delete {
+  float: right;
+  margin: 10px;
+}
+.delete:hover {
+  color: red;
+}
+.arrow {
+  float: left;
+  margin: 10px;
+  position: absolute;
+  top: 90%;
+  transform: translate(0, -10%);
+}
+.main{
+    display: block;
+    position: relative;
+    width: 400px;
+}
+.detail {
+  display: block;
+  position: relative;
+  background-color: #008cba;
+  width: 400px;
+  
 }
