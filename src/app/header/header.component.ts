@@ -1,7 +1,7 @@
-import { Component, OnInit, Output, EventEmitter} from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { AuthService } from '../services/auth.service';
-import {Router} from '@angular/router';
-export type NavMenu = 'list'|'test';
+import { Router } from '@angular/router';
+export type NavMenu = 'list' | 'test';
 
 @Component({
   selector: 'app-header',
@@ -9,17 +9,15 @@ export type NavMenu = 'list'|'test';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {
-  constructor(private authservice: AuthService, private router: Router) { }
-  @Output() nav: EventEmitter<NavMenu> = new EventEmitter<NavMenu>();
+  constructor(private authservice: AuthService, private router: Router) {}
+  // @Output() nav: EventEmitter<NavMenu> = new EventEmitter<NavMenu>();
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
   logout() {
     this.authservice.logout();
     this.router.navigate(['./login']);
   }
-  listpreview(pr: NavMenu) {
-    this.nav.emit(pr);
-  }
-
+  // listpreview(pr: NavMenu) {
+  // this.nav.emit(pr);
+  // }
 }

@@ -13,8 +13,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import {MatCardModule} from '@angular/material/card';
-import {MatDialogModule} from '@angular/material/dialog';
+import { MatCardModule } from '@angular/material/card';
+import { MatDialogModule } from '@angular/material/dialog';
 import { AppRoutingModule } from './app-routing.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -22,29 +22,36 @@ import { RegisterComponent } from './register/register.component';
 import { LoginformComponent } from './loginform/loginform.component';
 import { AuthService } from './services/auth.service';
 
-
 export function RestangularConfigFactory(RestangularProvider, authService) {
   RestangularProvider.setBaseUrl('http://localhost:8000');
-  RestangularProvider.addFullRequestInterceptor((element, operation, path, url, headers, params) => {
-    const bearerToken = authService.getBearerToken();
-    return {
-      headers: Object.assign({}, headers, {
-        Authorization: `Bearer ${bearerToken}`
-      })
-    };
-  });
-  RestangularProvider.addResponseInterceptor((data, operation, what, url, response) => {
-    if (operation === 'getList') {
-      return data.data;
+  RestangularProvider.addFullRequestInterceptor(
+    (element, operation, path, url, headers, params) => {
+      const bearerToken = authService.getBearerToken();
+      return {
+        headers: Object.assign({}, headers, {
+          Authorization: `Bearer ${bearerToken}`
+        })
+      };
     }
-    return data;
-  });
-
+  );
+  RestangularProvider.addResponseInterceptor(
+    (data, operation, what, url, response) => {
+      if (operation === 'getList') {
+        return data.data;
+      }
+      return data;
+    }
+  );
 }
 
-
 @NgModule({
-  declarations: [AppComponent, HomeComponent, LoginComponent, RegisterComponent, LoginformComponent],
+  declarations: [
+    AppComponent,
+    HomeComponent,
+    LoginComponent,
+    RegisterComponent,
+    LoginformComponent
+  ],
   imports: [
     BrowserModule,
     HttpClientModule,

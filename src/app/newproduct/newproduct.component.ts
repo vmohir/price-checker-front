@@ -11,10 +11,7 @@ export interface DialogData {
   styleUrls: ['./newproduct.component.scss']
 })
 export class NewproductComponent implements OnInit {
-  constructor(
-    private productservice: ProductsService,
-    public dialog: MatDialog
-  ) {}
+  constructor(public dialog: MatDialog) {}
   url: string;
   ngOnInit() {}
 
@@ -22,13 +19,6 @@ export class NewproductComponent implements OnInit {
     const dialogRef = this.dialog.open(NewproductDialogComponent, {
       width: '700px',
       data: { url: this.url }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      console.log(result);
-      this.productservice.addItem(result).subscribe(value => {
-        console.log(value);
-      });
     });
   }
 }
@@ -40,10 +30,17 @@ export class NewproductComponent implements OnInit {
 export class NewproductDialogComponent {
   constructor(
     public dialogRef: MatDialogRef<NewproductDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: DialogData
+    @Inject(MAT_DIALOG_DATA) public data: DialogData,
+    private productservice: ProductsService
   ) {}
 
   CancleClick(): void {
     this.dialogRef.close();
+  }
+
+  OkClick(url: string): void {
+    this.productservice.addItem(url).subscribe(value => {
+      console.log(value);
+    });
   }
 }

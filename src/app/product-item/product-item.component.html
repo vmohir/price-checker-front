@@ -1,25 +1,12 @@
 <div class="card">
-  <div class="main" *ngIf="!show">
-    <!--
-      <img  src="https://material.angular.io/assets/img/examples/shiba2.jpg" style="width:100%">
-    -->
-    <img  src="myitem.url" style="width:100%">
-    
-    <h1> {{myitem.url}}</h1>
-    <p class="price">{{myitem.price}}
-    </p>
-    <p class="pre-price"><del>{{myitem.price}}</del></p>
-    <p>
-      <mat-icon class="delete" (click)="delete()" matSuffix>{{'delete'}}</mat-icon>
-      </p>
+  <img src="{{myitem.image_url}}">
+  <p class="card-name"> {{myitem.name}}</p>
+  <p class="card-price">{{myitem.price}}</p>
+  <p class="card-pre-price"><del>20000</del></p>
+  <div class="card-menu">
+    <div class="card-menu-content" *ngIf="show">
+      <a (click)="delete();">delete</a>
     </div>
-    <!--
-<div *ngIf="show" class="detail">
-      <p>details</p>
-    </div>
-    <mat-icon class="arrow" (click)="toggle()" matSuffix>
-        {{show? 'keyboard_arrow_left':'keyboard_arrow_right'}}</mat-icon>
-
-    -->
-    
+    <mat-icon class="card-menu" (click)="toggle()" matSuffix>{{'more_vert'}}</mat-icon>
+  </div>
 </div>

@@ -1,24 +1,27 @@
 <app-header class="head" (nav)="changeNav($event)"></app-header>
 
-<div class="">
-  <div class="" *ngIf="showList">
-
-    <div class="list-head">
-      <h3>Your List</h3>
-      <app-newproduct></app-newproduct>
-    </div>
-  
-      <ul [@listAnimation]="items.length">
-        <li *ngFor='let item of items'>
-          <app-product-item  [myitem]='item'></app-product-item>
-        </li>
-      </ul>
-  
+<div class="list" *ngIf="showList">
+  <div class="list-head">
+    <h3>Product List</h3>
   </div>
 
-
-  <div *ngIf="showTest">
-    <h1>TEST</h1>
+  <div class="list-flex">
+    <ul [@listAnimation]="items.length">
+      <li *ngFor='let item of items'>
+        <app-product-item [myitem]='item'></app-product-item>
+      </li>
+    </ul>
   </div>
 
 </div>
+
+<footer>
+  <div class="row">
+    <div class="col contact">
+      <a>Contact</a>
+    </div>
+    <div class="col-3 license">
+      Powered by Google ©2010-2018. Code licensed under an MIT-style License. Documentation licensed under CC BY 4.0.
+    </div>
+  </div>
+</footer>

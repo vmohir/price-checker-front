@@ -6,10 +6,13 @@ import { Injectable } from '@angular/core';
 export class TokenService {
   private _refreshToken: string;
   get refreshToken(): string {
-     console.log(this._refreshToken, localStorage.getItem('refresh_token'));
+    console.log(this._refreshToken, localStorage.getItem('refresh_token'));
     if (this._refreshToken) {
       return this._refreshToken;
-    } else if (localStorage.getItem('refresh_token') && localStorage.getItem('refresh_token') !== 'undefined') {
+    } else if (
+      localStorage.getItem('refresh_token') &&
+      localStorage.getItem('refresh_token') !== 'undefined'
+    ) {
       console.log(localStorage.getItem('refresh_token'));
       this._refreshToken = localStorage.getItem('refresh_token');
       return localStorage.getItem('refresh_token');
@@ -27,7 +30,10 @@ export class TokenService {
   get accessToken(): string {
     if (this._accessToken) {
       return this._accessToken;
-    } else if (localStorage.getItem('access_token') && localStorage.getItem('access_token') !== 'undefined') {
+    } else if (
+      localStorage.getItem('access_token') &&
+      localStorage.getItem('access_token') !== 'undefined'
+    ) {
       this._accessToken = localStorage.getItem('access_token');
       return localStorage.getItem('access_token');
     } else {

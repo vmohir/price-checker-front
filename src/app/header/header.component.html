@@ -1,13 +1,24 @@
+<header>
+    <div class="row">
+        <div class="logo col">
+            <img class="logo-img" src="../../assets/images/5.png">
+            <h5 class="logo-title">Best Price</h5>
+        </div>
+        
+        <div class="col">
+            <app-newproduct></app-newproduct>
 
-<div class="header">
-    <img src="../../assets/images/money_bag_dollar.png">
-    <h2 class="">Price Checker</h2> 
-</div>
-  
-  <ul>
-    <li><a (click)="listpreview('list')">List of Products</a></li>
-    <li><a (click)="listpreview('test')">Contact</a></li>
-    <li class="logout"><a (click)="logout();">Logout</a>
-    </li>
-  </ul>
+            <div class="profile">
+                <button class="profile-btn">name
+                    <mat-icon class="profile-btn-icon">{{'expand_more'}}</mat-icon>
+                </button>
 
+                <div class="profile-content">
+                    <a href="#">Edit profile</a>
+                    <a (click)="logout();">Logout</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>

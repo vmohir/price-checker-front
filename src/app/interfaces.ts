@@ -3,6 +3,7 @@ export interface ProductItem {
   name: string;
   url: string;
   price: number;
+  pre_price: number;
   unit: string;
   image_url: string;
 }

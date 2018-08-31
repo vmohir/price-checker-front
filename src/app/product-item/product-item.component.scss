@@ -1,44 +1,59 @@
-
-
 .card {
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-  width: 400px;
   text-align: center;
-  font-family: arial;
+  overflow: hidden;
+  margin: 30px;
+  width: 250px;
 }
-
-
-
-.price {
-  font-size: 22px;
+.card > img {
+  width: 100%;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
 }
-.pre-price {
-  color: grey;
+.card-name {
+  margin: 15px;
   font-size: 15px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-height: 3em;
 }
-.delete {
+.card-price {
+  font-size: 30px;
+  margin: 0px 20px;
+  background-color: rgb(240, 226, 195);
+  box-shadow: 0 4px 8px 0 rgba(0, 100, 0, 0.2);
+}
+.card-pre-price {
+  margin: 5px;
+  font-size: 15px;
+  color: gray;
+}
+.card-menu {
   float: right;
   margin: 10px;
+  cursor: pointer;
 }
-.delete:hover {
-  color: red;
-}
-.arrow {
-  float: left;
-  margin: 10px;
+
+.card-menu-content {
+  display: none;
+  right: 15%;
   position: absolute;
-  top: 90%;
-  transform: translate(0, -10%);
-}
-.main{
-    display: block;
-    position: relative;
-    width: 400px;
-}
-.detail {
+  background-color: #dedede;
+  min-width: 100px;
+  box-shadow: 0px 8px 8px 0px rgba(0, 0, 0, 0.1);
   display: block;
-  position: relative;
-  background-color: #008cba;
-  width: 400px;
-  
+  z-index: 2;
+  cursor: pointer;
+}
+
+.card-menu-content a {
+  color: black;
+  padding: 8px;
+  text-decoration: none;
+  display: block;
+  background-color: #f3f3ec;
+}
+
+.card-menu-content a:hover {
+  border: solid 1px;
+  border-color: rgb(126, 83, 83);
 }
