@@ -21,6 +21,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RegisterComponent } from './register/register.component';
 import { LoginformComponent } from './loginform/loginform.component';
 import { AuthService } from './services/auth.service';
+import { MatTabsModule } from '@angular/material/tabs';
 
 export function RestangularConfigFactory(RestangularProvider, authService) {
   RestangularProvider.setBaseUrl('http://localhost:8000');
@@ -68,6 +69,7 @@ export function RestangularConfigFactory(RestangularProvider, authService) {
     MatIconModule,
     MatSelectModule,
     MatCardModule,
+    MatTabsModule,
     MatDialogModule
   ],
   providers: [],

@@ -1,4 +1,5 @@
-<app-header class="head" (nav)="changeNav($event)"></app-header>
+<app-header class="head" (nav)="changeNav($event)">
+</app-header>
 
 <div class="list" *ngIf="showList">
   <div class="list-head">
@@ -12,10 +13,9 @@
       </li>
     </ul>
   </div>
-
+  <div class="push"></div>
 </div>
-
-<footer>
+<div class="footer">
   <div class="row">
     <div class="col contact">
       <a>Contact</a>
@@ -23,5 +23,7 @@
     <div class="col-3 license">
       Powered by Google ©2010-2018. Code licensed under an MIT-style License. Documentation licensed under CC BY 4.0.
     </div>
+
   </div>
-</footer>
+
+</div>

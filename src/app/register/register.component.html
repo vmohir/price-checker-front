@@ -1,10 +1,8 @@
-<div class="container">
-    <div>
-        <h1>Register</h1>
-    </div>
+<div class="register-container">
+
     <form (ngSubmit)="onSubmit()" class="form-group">
         <mat-form-field class="form-full-width">
-                <input matInput placeholder="Enter your name" name="name" [formControl]="name" required>
+            <input matInput placeholder="Enter your name" name="name" [formControl]="name" required>
         </mat-form-field>
 
         <mat-form-field class="form-full-width">

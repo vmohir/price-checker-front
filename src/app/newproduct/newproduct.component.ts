@@ -39,8 +39,6 @@ export class NewproductDialogComponent {
   }
 
   OkClick(url: string): void {
-    this.productservice.addItem(url).subscribe(value => {
-      console.log(value);
-    });
+    this.productservice.addItem(url).subscribe();
   }
 }
