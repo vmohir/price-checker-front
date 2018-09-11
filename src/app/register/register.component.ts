@@ -36,19 +36,21 @@ export class RegisterComponent implements OnInit {
         : '';
   }
   onSubmit(): void {
-    this.authService
-      .register(this.name.value, this.email.value, this.password.value)
-      .subscribe(
-        data => {
-          this.authService
-            .login(this.email.value, this.password.value)
-            .subscribe(data2 => {
-              console.log(this.registerForm.value);
-              this.router.navigate(['./dashboard']);
-            });
-        },
-        error => console.error(error)
-      );
+    if (!this.registerForm.invalid) {
+      this.authService
+        .register(this.name.value, this.email.value, this.password.value)
+        .subscribe(
+          data => {
+            this.authService
+              .login(this.email.value, this.password.value)
+              .subscribe(data2 => {
+                console.log(this.registerForm.value);
+                this.router.navigate(['./dashboard']);
+              });
+          },
+          error => console.error(error)
+        );
+    }
   }
   ngOnInit() {}
   constructor(
