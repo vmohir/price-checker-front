@@ -1,10 +1,8 @@
-<div class="container">
-    <div>
-        <h1>Register</h1>
-    </div>
+<div class="register-container">
+
     <form (ngSubmit)="onSubmit()" class="form-group">
         <mat-form-field class="form-full-width">
-                <input matInput placeholder="Enter your name" name="name" [formControl]="name" required>
+            <input matInput placeholder="Enter your name" name="name" [formControl]="name" required>
         </mat-form-field>
 
         <mat-form-field class="form-full-width">
@@ -13,12 +11,13 @@
         </mat-form-field>
         <mat-form-field class="form-full-width">
 
-            <input matInput placeholder="Enter your password" name="password" [formControl]="password" [type]="hide ? 'password' : 'text'">
+            <input matInput placeholder="Enter your password" name="password" [formControl]="password" [type]="hide ? 'password' : 'text'"
+                required>
             <mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
             <mat-error *ngIf="password.invalid">{{passwordErrorMessage()}}</mat-error>
         </mat-form-field>
         <div>
-            <button mat-raised-button type="submit" color="primary" [disabled]="registerForm.invalid">Register</button>
+            <button mat-raised-button type="submit" color="primary">Register</button>
         </div>
     </form>￼
 </div>

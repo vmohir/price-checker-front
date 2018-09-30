@@ -1,7 +1,7 @@
 <div class="card">
   <img src="{{myitem.image_url}}">
   <p class="card-name"> {{myitem.name}}</p>
-  <p class="card-price">{{myitem.price}}</p>
+  <p class="card-price">{{myitem.price| currency:''}}</p>
   <p class="card-pre-price"><del>20000</del></p>
   <div class="card-menu">
     <div class="card-menu-content" *ngIf="show">

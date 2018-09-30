@@ -22,26 +22,28 @@ export class LoginformComponent implements OnInit {
   hide = true;
   emailErrorMessage() {
     return this.email.hasError('required')
-      ? 'Email is Required'
+      ? ''
       : this.email.hasError('email')
         ? 'Not a valid email'
         : '';
   }
   passwordErrorMessage() {
     return this.password.hasError('required')
-      ? 'Password is Required'
+      ? ''
       : this.password.invalid
         ? 'Weak Password'
         : '';
   }
   onSubmit(): void {
-    this.authService.login(this.email.value, this.password.value).subscribe(
-      data => {
-        console.log('sent!');
-        this.router.navigate(['./dashboard']);
-      },
-      error => console.error(error)
-    );
+    if (!this.registerForm.invalid) {
+      this.authService.login(this.email.value, this.password.value).subscribe(
+        data => {
+          console.log('sent!');
+          this.router.navigate(['./dashboard']);
+        },
+        error => console.error(error)
+      );
+    }
   }
   ngOnInit() {}
   constructor(

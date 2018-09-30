@@ -1,8 +1,26 @@
-.ng-valid[required],
-.ng-valid.required {
-  border-left: 5px solid #42a948;
+mat-tab-group {
+  width: 100%;
+  background-color: white;
+  margin-bottom: 800px;
+  height: 100%;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 10px 20px 0px 20px;
 }
 
-.ng-invalid:not(form) {
-  border-left: 5px solid #a94442;
+.header {
+  margin-top: 80px;
+  background-color: #343436;
+  margin-bottom: 40px;
+}
+.header-content {
+  font-size: 65px;
+  color: white;
+}
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: #343436;
 }

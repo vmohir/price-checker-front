@@ -2,8 +2,8 @@
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
   text-align: center;
   overflow: hidden;
-  margin: 30px;
-  width: 250px;
+  margin: 20px;
+  width: 200px;
 }
 .card > img {
   width: 100%;
@@ -17,10 +17,11 @@
   max-height: 3em;
 }
 .card-price {
-  font-size: 30px;
-  margin: 0px 20px;
-  background-color: rgb(240, 226, 195);
-  box-shadow: 0 4px 8px 0 rgba(0, 100, 0, 0.2);
+  font-size: 20px;
+
+  width: 100%;
+  background-color: #b2b4be;
+  box-shadow: 0 4px 4px 0 rgba(0, 100, 0, 0.2);
 }
 .card-pre-price {
   margin: 5px;
