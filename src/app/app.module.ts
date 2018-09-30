@@ -22,37 +22,29 @@ import { RegisterComponent } from './register/register.component';
 import { LoginformComponent } from './loginform/loginform.component';
 import { AuthService } from './services/auth.service';
 import { MatTabsModule } from '@angular/material/tabs';
+import { HomeModule } from './home/home.module';
+import { LoginModule } from './login/login.module';
 
 export function RestangularConfigFactory(RestangularProvider, authService) {
   RestangularProvider.setBaseUrl('http://localhost:8000');
-  RestangularProvider.addFullRequestInterceptor(
-    (element, operation, path, url, headers, params) => {
-      const bearerToken = authService.getBearerToken();
-      return {
-        headers: Object.assign({}, headers, {
-          Authorization: `Bearer ${bearerToken}`
-        })
-      };
+  RestangularProvider.addFullRequestInterceptor((element, operation, path, url, headers, params) => {
+    const bearerToken = authService.getBearerToken();
+    return {
+      headers: Object.assign({}, headers, {
+        Authorization: `Bearer ${bearerToken}`
+      })
+    };
+  });
+  RestangularProvider.addResponseInterceptor((data, operation, what, url, response) => {
+    if (operation === 'getList') {
+      return data.data;
     }
-  );
-  RestangularProvider.addResponseInterceptor(
-    (data, operation, what, url, response) => {
-      if (operation === 'getList') {
-        return data.data;
-      }
-      return data;
-    }
-  );
+    return data;
+  });
 }
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    HomeComponent,
-    LoginComponent,
-    RegisterComponent,
-    LoginformComponent
-  ],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     HttpClientModule,
@@ -70,7 +62,9 @@ export function RestangularConfigFactory(RestangularProvider, authService) {
     MatSelectModule,
     MatCardModule,
     MatTabsModule,
-    MatDialogModule
+    MatDialogModule,
+    HomeModule,
+    LoginModule
   ],
   providers: [],
   bootstrap: [AppComponent]
