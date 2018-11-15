@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { ProductItem } from '../interfaces';
-import { ProductsService } from '../services/products.service';
+import { ProductItem } from '@app/interfaces';
+import { ProductsService } from '@app/services/products.service';
 
 @Component({
   selector: 'app-product-item',

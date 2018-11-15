@@ -14,17 +14,15 @@ export class AuthService {
       email: femail,
       password: fpassword
     };
-    return this.http
-      .post<any>('http://localhost:8000/api/user/login', user)
-      .pipe(
-        map(usertoken => {
-          if (usertoken && usertoken.data.token) {
-            this.token.accessToken = usertoken.data.token;
-             // this.token.refreshToken = usertoken.refreshToken;
-          }
-          return usertoken;
-        })
-      );
+    return this.http.post<any>('http://165.227.76.158:8000/api/user/login', user).pipe(
+      map(usertoken => {
+        if (usertoken && usertoken.data.token) {
+          this.token.accessToken = usertoken.data.token;
+          // this.token.refreshToken = usertoken.refreshToken;
+        }
+        return usertoken;
+      })
+    );
   }
   register(fname, femail, fpassword) {
     const user = {
@@ -32,7 +30,7 @@ export class AuthService {
       email: femail,
       password: fpassword
     };
-    return this.http.post<any>('http://localhost:8000/api/user/register', user);
+    return this.http.post<any>('http://165.227.76.158:8000/api/user/register', user);
   }
 
   logout() {

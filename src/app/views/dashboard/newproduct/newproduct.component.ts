@@ -1,10 +1,8 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { ProductsService } from '../services/products.service';
+import { Component, OnInit, Inject, EventEmitter, Output } from '@angular/core';
+import { ProductsService } from '@app/services/products.service';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { DialogData } from '@app/interfaces';
 
-export interface DialogData {
-  url: string;
-}
 @Component({
   selector: 'app-newproduct',
   templateUrl: './newproduct.component.html',
@@ -13,12 +11,16 @@ export interface DialogData {
 export class NewproductComponent implements OnInit {
   constructor(public dialog: MatDialog) {}
   url: string;
+  @Output() productChange = new EventEmitter<any>();
   ngOnInit() {}
 
   openNewproduct(): void {
     const dialogRef = this.dialog.open(NewproductDialogComponent, {
       width: '700px',
       data: { url: this.url }
+    });
+    dialogRef.afterClosed().subscribe(data => {
+      this.productChange.emit();
     });
   }
 }

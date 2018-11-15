@@ -7,3 +7,9 @@ export interface ProductItem {
   unit: string;
   image_url: string;
 }
+
+export interface DialogData {
+  url: string;
+}
+
+export type NavMenu = 'list' | 'test';

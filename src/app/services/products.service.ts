@@ -1,21 +1,25 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { Restangular } from 'ngx-restangular';
-import { ProductItem } from '../interfaces';
 import { Observable, Subject } from 'rxjs';
+import { ParentService } from './parent.service';
+import { ProductItem } from '@app/interfaces';
 
 @Injectable({
   providedIn: 'root'
 })
-export class ProductsService {
+export class ProductsService extends ParentService {
   prlist: any;
-  constructor(private rest: Restangular) {}
+
+  constructor() {
+    super();
+  }
+
   private deleteitemsource = new Subject<ProductItem>();
   itemdelete$ = this.deleteitemsource.asObservable();
 
   getItems(): Observable<ProductItem[]> {
-    return this.rest
-      .one('api/product/getlist')
+    return this.restApi
+      .one('product', 'getlist')
       .getList()
       .pipe(
         map(prlist => {
@@ -26,11 +30,11 @@ export class ProductsService {
   }
 
   addItem(url: string): Observable<any> {
-    return this.rest.all('api/product/add').post({ url: url });
+    return this.restApi.one('product', 'add').post('', { url: url });
   }
 
   deletefromserver(item: ProductItem): Observable<any> {
-    return this.rest.one('api/product/delete').remove({ id: item.id });
+    return this.restApi.one('product', 'delete').remove({ id: item.id });
   }
   deletefromdashboard(item: ProductItem) {
     this.deleteitemsource.next(item);
