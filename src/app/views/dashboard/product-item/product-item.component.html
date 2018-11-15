@@ -1,11 +1,16 @@
 <div class="card">
   <img src="{{myitem.image_url}}">
   <p class="card-name"> {{myitem.name}}</p>
-  <p class="card-price">{{myitem.price| currency:''}}</p>
-  <p class="card-pre-price"><del>20000</del></p>
+  <p class="card-price">
+    <span>{{myitem.tomanPrice | number:'.0'}}</span>
+    <span>تومان</span>
+  </p>
+  <p class="card-pre-price">
+    <del>20000</del>
+  </p>
   <div class="card-menu">
     <div class="card-menu-content" *ngIf="show">
-      <a (click)="delete();">delete</a>
+      <a (click)="delete()">delete</a>
     </div>
     <mat-icon class="card-menu" (click)="toggle()" matSuffix>{{'more_vert'}}</mat-icon>
   </div>

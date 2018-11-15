@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ProductsService } from '@app/services/products.service';
 import { ProductItem, NavMenu } from '@app/interfaces';
 import { productListAnim } from '@app/animations';
+import { UtilityService } from '@app/services/utility.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -10,18 +11,20 @@ import { productListAnim } from '@app/animations';
   animations: [productListAnim]
 })
 export class DashboardComponent implements OnInit {
-  items: ProductItem[] = [];
+  products: ProductItem[] = [];
   current: NavMenu = 'list';
-  constructor(private productservice: ProductsService) {}
+  constructor(private productservice: ProductsService, private utilities: UtilityService) {}
 
   ngOnInit() {
     this.getitems();
-    this.productservice.itemdelete$.subscribe(item => {
-      this.items.splice(this.items.indexOf(item), 1);
+    this.productservice.$prlistChange.subscribe(productList => {
+      this.products = productList;
     });
   }
   getitems(): void {
-    this.productservice.getItems().subscribe(itemss => (this.items = itemss));
+    this.productservice.getProductsList().subscribe(response => {
+      this.products = response.data.map(pr => ({ ...pr, tomanPrice: this.utilities.getTomanPrice(pr) }));
+    });
   }
   // changeNav(nav: NavMenu) {
   //   this.current = nav;

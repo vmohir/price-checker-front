@@ -6,7 +6,13 @@ import { RestangularModule, Restangular } from 'ngx-restangular';
 import { AppRoutingModule } from './app-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AuthService } from './services/auth.service';
-import { RestangularConfigFactory, RESTANGULAR_AUTH, RestangularAuthFactory } from './restangular.config';
+import {
+  RestangularConfigFactory,
+  RESTANGULAR_AUTH,
+  RestangularAuthFactory,
+  RESTANGULAR_OAUTH,
+  RestangularOAuthFactory
+} from './restangular.config';
 import { BrowserModule } from '@angular/platform-browser';
 import { setAppInjector } from './app-injector';
 
@@ -21,6 +27,11 @@ import { setAppInjector } from './app-injector';
     AppRoutingModule
   ],
   providers: [
+    {
+      provide: RESTANGULAR_OAUTH,
+      useFactory: RestangularOAuthFactory,
+      deps: [Restangular]
+    },
     {
       provide: RESTANGULAR_AUTH,
       useFactory: RestangularAuthFactory,

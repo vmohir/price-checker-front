@@ -8,6 +8,7 @@ import { HttpHeaders } from '@angular/common/http';
 export function RestangularConfigFactory(provider, authService) {
   const RestangularProvider = provider as IProvider;
   RestangularProvider.setBaseUrl('http://165.227.76.158:8000/');
+  RestangularProvider.setPlainByDefault(true);
 }
 
 export const RESTANGULAR_AUTH = new InjectionToken<any>('RestangularAuth');
@@ -23,46 +24,51 @@ export function RestangularAuthFactory(restangular: Restangular, authService: Au
         })
       };
     });
-    RestangularProvider.addResponseInterceptor((data, operation, what, url, response) => {
-      if (operation === 'getList') {
-        return data.data;
-      }
-      return data;
-    });
 
-    // RestangularProvider.addErrorInterceptor((response, subject, responseHandler) => {
-    //   generalErrorHandler(response, subject, responseHandler, authService);
-    // });
+    RestangularProvider.addErrorInterceptor((response, subject, responseHandler) => {
+      generalErrorHandler(response, subject, responseHandler, authService);
+    });
   });
 }
 
-// const generalErrorHandler = (response, subject, responseHandler, authService) => {
-//   const refreshToken = function() {
-//     return authService.refreshToken();
-//   };
+const generalErrorHandler = (response, subject, responseHandler, authService: AuthService) => {
+  const refreshToken = function() {
+    return authService.refreshToken();
+  };
 
-//   if (response.status === 401) {
-//     if (authService.refreshingToken) {
-//       authService.requestsPendingRefreshToken.push({ response, subject, responseHandler });
-//     } else {
-//       refreshToken()
-//         .pipe(
-//           switchMap<any, IResponse>(refreshedAccesstokenResponse => {
-//             const newHeaders = new HttpHeaders(authService.getAuthorizationHeader());
-//             const newReq = response.request.clone({ headers: newHeaders });
-//             return response.repeatRequest(newReq);
-//           })
-//         )
-//         .subscribe(
-//           res => responseHandler(res),
-//           err => {
-//             // subject.error(err);
-//             authService.logout();
-//           }
-//         );
-//     }
-//     return false; // error handled
-//   }
-//   console.error('ERROR:', response);
-//   return true; // error not handled
-// };
+  if (response.status === 401) {
+    if (authService.refreshingToken) {
+      authService.requestsPendingRefreshToken.push({ response, subject, responseHandler });
+    } else {
+      refreshToken()
+        .pipe(
+          switchMap<any, IResponse>(refreshedAccesstokenResponse => {
+            const newHeaders = new HttpHeaders(authService.getAuthorizationHeader());
+            const newReq = response.request.clone({ headers: newHeaders });
+            return response.repeatRequest(newReq);
+          })
+        )
+        .subscribe(
+          res => responseHandler(res),
+          err => {
+            // subject.error(err);
+            authService.logout();
+          }
+        );
+    }
+    return false; // error handled
+  }
+  console.error('ERROR:', response);
+  return true; // error not handled
+};
+
+export const RESTANGULAR_OAUTH = new InjectionToken<any>('RestangularOAuth');
+export function RestangularOAuthFactory(restangular: Restangular) {
+  return restangular.withConfig(provider => {
+    const RestangularProvider = provider as IProvider;
+    RestangularProvider.setBaseUrl('http://165.227.76.158:8000/');
+    RestangularProvider.addErrorInterceptor((response, subject, responseHandler) => {
+      console.error('ERROR:', response);
+    });
+  });
+}
