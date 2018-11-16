@@ -21,7 +21,7 @@ export class ProductListComponent implements OnInit {
     });
   }
 
-  getitems(): void {
+  getitems() {
     this.productService.getProductsList().subscribe(response => {
       this.products = response.data.map(pr => ({ ...pr, tomanPrice: this.utilities.getTomanPrice(pr) }));
     });
