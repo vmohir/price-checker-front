@@ -17,6 +17,7 @@ import {
   MatDialogModule,
   MatMenuModule
 } from '@angular/material';
+import { ProductListComponent } from './product-list/product-list.component';
 @NgModule({
   imports: [
     CommonModule,
@@ -31,7 +32,7 @@ import {
     MatDialogModule,
     MatMenuModule
   ],
-  declarations: [DashboardComponent, ProductItemComponent, NewproductComponent, NewproductDialogComponent, HeaderComponent],
+  declarations: [DashboardComponent, ProductItemComponent, NewproductComponent, NewproductDialogComponent, HeaderComponent, ProductListComponent],
   entryComponents: [NewproductDialogComponent]
 })
 export class DashboardModule {}

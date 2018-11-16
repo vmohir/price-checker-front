@@ -1,6 +1,6 @@
 import { trigger, transition, style, stagger, animate, keyframes, query } from '@angular/animations';
 
-export const productListAnim = trigger('listAnimation', [
+export const productListAnim = trigger('productListAnim', [
   transition('* => *', [
     query(':enter', style({ opacity: 0 }), { optional: true }),
 

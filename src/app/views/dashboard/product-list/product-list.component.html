@@ -1,0 +1,5 @@
+<ul class="product-list" [@productListAnim]="products ? products.length:-1">
+  <li *ngFor="let item of products" class="product-list-item">
+    <app-product-item [myitem]="item"></app-product-item>
+  </li>
+</ul>
