@@ -22,8 +22,11 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "src/tsconfig.app.json",
-            "assets": ["src/favicon.ico", "src/assets"],
-            "styles": ["node_modules/bootstrap/dist/css/bootstrap.min.css", "src/styles.scss", "src/mytheme.scss"],
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/scss/shared"]
+            },
+            "assets": ["src/assets"],
+            "styles": ["node_modules/bootstrap/dist/css/bootstrap.min.css", "src/styles.scss"],
             "scripts": []
           },
           "configurations": {
@@ -72,7 +75,7 @@
             "karmaConfig": "src/karma.conf.js",
             "styles": ["styles.scss"],
             "scripts": [],
-            "assets": ["src/favicon.ico", "src/assets"]
+            "assets": ["src/assets"]
           }
         },
         "lint": {
