@@ -28,3 +28,33 @@ export interface DialogData {
 }
 
 export type NavMenu = 'list' | 'test';
+
+/**
+ * Page
+ * Window
+ * Sidebar
+ * Notifications
+ * error handler
+ */
+export type ErrorHandlerMessages = ErrorHandlerMessagesObj | string;
+interface ErrorHandlerMessagesObj {
+  message?: string;
+  type?: string;
+}
+export interface WindowOptions {
+  windowWidth?: number;
+  xl?: boolean;
+  lg?: boolean;
+  md?: boolean;
+  sm?: boolean;
+  scrollY?: number;
+}
+export interface PageOptions {
+  backgroundColor?: string;
+  dirRTL?: boolean;
+  sidebarVisible?: boolean;
+}
+
+export interface NotificationsOptions {
+  clickable?: boolean;
+}
