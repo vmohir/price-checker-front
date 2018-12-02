@@ -19,21 +19,33 @@ import {
 } from '@angular/material';
 import { ProductListComponent } from './product-list/product-list.component';
 import { FooterComponent } from './footer/footer.component';
+import { TranslateModule } from '@ngx-translate/core';
+import { LoaderModule } from '@app/directives/loader/loader.module';
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     DashboardRoutingModule,
     MatInputModule,
+    TranslateModule,
     MatFormFieldModule,
     MatButtonModule,
     MatIconModule,
     MatSelectModule,
     MatCardModule,
     MatDialogModule,
-    MatMenuModule
+    MatMenuModule,
+    LoaderModule
   ],
-  declarations: [DashboardComponent, ProductItemComponent, NewproductComponent, NewproductDialogComponent, HeaderComponent, ProductListComponent, FooterComponent],
+  declarations: [
+    DashboardComponent,
+    ProductItemComponent,
+    NewproductComponent,
+    NewproductDialogComponent,
+    HeaderComponent,
+    ProductListComponent,
+    FooterComponent
+  ],
   entryComponents: [NewproductDialogComponent]
 })
 export class DashboardModule {}

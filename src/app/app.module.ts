@@ -1,5 +1,5 @@
 import { NgModule, Injector } from '@angular/core';
-import { HttpClientModule } from '@angular/common/http/';
+import { HttpClientModule, HttpClient } from '@angular/common/http/';
 import { SimpleNotificationsModule } from 'angular2-notifications';
 import { AppComponent } from './app.component';
 import { RestangularModule, Restangular } from 'ngx-restangular';
@@ -15,6 +15,20 @@ import {
 } from './restangular.config';
 import { BrowserModule } from '@angular/platform-browser';
 import { setAppInjector } from './app-injector';
+import { environment } from '@env/environment';
+import { MissingTranslationHandler, MissingTranslationHandlerParams, TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+
+export function createTranslateLoader(http: HttpClient) {
+  return new TranslateHttpLoader(http, '/translations/', '.json' + '?v=' + environment.version);
+}
+
+export class CustomMissingTranslationHandler implements MissingTranslationHandler {
+  handle(params: MissingTranslationHandlerParams) {
+    if (!environment.production) console.error(`Translation missing with key: ${params.key}`);
+    return params.key;
+  }
+}
 
 @NgModule({
   declarations: [AppComponent],
@@ -23,6 +37,14 @@ import { setAppInjector } from './app-injector';
     HttpClientModule,
     BrowserAnimationsModule,
     SimpleNotificationsModule.forRoot(),
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: createTranslateLoader,
+        deps: [HttpClient]
+      },
+      missingTranslationHandler: { provide: MissingTranslationHandler, useClass: CustomMissingTranslationHandler }
+    }),
     RestangularModule.forRoot([AuthService], RestangularConfigFactory),
     AppRoutingModule
   ],

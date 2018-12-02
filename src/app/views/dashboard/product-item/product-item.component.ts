@@ -17,7 +17,7 @@ export class ProductItemComponent implements OnInit {
   toggle(): void {
     this.show = !this.show;
   }
-  delete(): void {
+  deleteProduct(): void {
     this.productservice.deletefromserver(this.myitem).subscribe(response => {
       this.productservice.deletefromdashboard(this.myitem);
     });

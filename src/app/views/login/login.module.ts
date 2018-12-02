@@ -7,6 +7,7 @@ import { LoginComponent } from './login.component';
 import { LoginformComponent } from './loginform/loginform.component';
 import { RegisterComponent } from './register/register.component';
 import { LoginRoutingModule } from './login-routing.module';
+import { TranslateModule } from '@ngx-translate/core';
 @NgModule({
   imports: [
     CommonModule,
@@ -15,6 +16,7 @@ import { LoginRoutingModule } from './login-routing.module';
     MatTabsModule,
     MatFormFieldModule,
     MatInputModule,
+    TranslateModule,
     MatButtonModule,
     MatIconModule,
     LoginRoutingModule

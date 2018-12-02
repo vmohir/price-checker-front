@@ -1,5 +1,8 @@
-<ul class="product-list" [@productListAnim]="products ? products.length:-1">
-  <li *ngFor="let item of products" class="product-list-item">
-    <app-product-item [myitem]="item"></app-product-item>
-  </li>
-</ul>
+<div class="container">
+  <ul class="product-list row justify-content-center" [@childrenEnterPopIn]="products ? products.length:-1"
+      #productListLoader="loader" loader="">
+    <li *ngFor="let item of products" class="product-list-item col-md-4 col-sm-6 col-12">
+      <app-product-item [myitem]="item"></app-product-item>
+    </li>
+  </ul>
+</div>

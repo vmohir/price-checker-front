@@ -1,29 +1,36 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ProductsService } from '@app/services/products.service';
 import { ProductItem } from '@app/interfaces';
-import { UtilityService } from '@app/services/utility.service';
-import { productListAnim } from '@app/animations';
+import { childrenEnterPopIn } from '@app/animations';
+import { ComponentsParentComponent } from '@app/classes/components-parent.component';
 
 @Component({
   selector: 'app-product-list',
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.scss'],
-  animations: [productListAnim]
+  animations: [childrenEnterPopIn]
 })
-export class ProductListComponent implements OnInit {
+export class ProductListComponent extends ComponentsParentComponent implements OnInit {
   products: ProductItem[] = [];
-  constructor(private productService: ProductsService, private utilities: UtilityService) {}
+  constructor(private productService: ProductsService) {
+    super();
+  }
 
   ngOnInit() {
+    super.ngOnInit();
     this.getitems();
     this.productService.$prlistChange.subscribe(productList => {
       this.products = productList;
     });
   }
 
+  @ViewChild('productListLoader') productListLoader;
   getitems() {
-    this.productService.getProductsList().subscribe(response => {
-      this.products = response.data.map(pr => ({ ...pr, tomanPrice: this.utilities.getTomanPrice(pr) }));
-    });
+    this.productService
+      .getProductsList()
+      .pipe(this.reqPipe(this.productListLoader))
+      .subscribe(response => {
+        this.products = response.data.map(pr => ({ ...pr, tomanPrice: this.utilities.getTomanPrice(pr) }));
+      });
   }
 }

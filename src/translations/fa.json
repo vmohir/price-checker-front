@@ -1,0 +1,19 @@
+{
+  "SHARED": {
+    "SITE_NAME": "پرایس چکر"
+  },
+  "CURRENCY": {
+    "TOMAN": "تومان"
+  },
+  "ERROR": {
+    "SHARED": {
+      "INTERNAL_SERVER_ERROR": {
+        "T": "خطا در دریافت اطلاعات",
+        "C": ""
+      }
+    }
+  },
+  "PRODUCT": {
+    "DELETE": "حذف از لیست"
+  }
+}

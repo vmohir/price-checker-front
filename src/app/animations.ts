@@ -1,4 +1,4 @@
-import { trigger, transition, style, stagger, animate, keyframes, query } from '@angular/animations';
+import { trigger, transition, style, stagger, animate, keyframes, query, group, useAnimation, animation } from '@angular/animations';
 
 export const productListAnim = trigger('productListAnim', [
   transition('* => *', [
@@ -23,4 +23,27 @@ export const productListAnim = trigger('productListAnim', [
       { optional: true }
     )
   ])
+]);
+
+const popInAnimation = animation(
+  animate(
+    '350ms cubic-bezier(0.68, -0.55, 0.27, 1.55)',
+    keyframes([style({ opacity: 0, transform: 'scale(0.7)', offset: 0 }), style({ opacity: 1, transform: 'scale(1)', offset: 1.0 })])
+  )
+);
+const popOutAnimation = animation(
+  animate(
+    '350ms cubic-bezier(0.68, -0.55, 0.27, 1.55)',
+    keyframes([style({ opacity: 1, transform: 'scale(1)', offset: 0 }), style({ opacity: 0, transform: 'scale(0.7)', offset: 1.0 })])
+  )
+);
+
+export const childrenEnterPopIn = trigger('childrenEnterPopIn', [
+  transition(
+    '* => *',
+    group([
+      query(':enter', [style({ opacity: 0 }), useAnimation(popInAnimation)], { optional: true }),
+      query(':leave', [style({ opacity: 1 }), useAnimation(popOutAnimation)], { optional: true })
+    ])
+  )
 ]);

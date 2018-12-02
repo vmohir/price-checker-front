@@ -1,17 +1,19 @@
-<div class="card">
-  <img src="{{myitem.image_url}}">
-  <p class="card-name"> {{myitem.name}}</p>
-  <p class="card-price">
-    <span>{{myitem.tomanPrice | number:'.0'}}</span>
-    <span>تومان</span>
-  </p>
-  <p class="card-pre-price">
-    <del>20000</del>
-  </p>
-  <div class="card-menu">
-    <div class="card-menu-content" *ngIf="show">
-      <a (click)="delete()">delete</a>
+<div class="product-item">
+  <span class="product-item-image" *ngIf="myitem.image_url" [style.background-image]="'url(' + myitem.image_url + ')'"></span>
+  <div class="row no-gutters">
+    <span class="product-item-name col">{{myitem.name}}</span>
+    <div class="product-item-menu col-auto">
+      <mat-menu #productItemMenu="matMenu">
+        <button mat-menu-item (click)="deleteProduct()"><span translate="PRODUCT.DELETE"></span></button>
+      </mat-menu>
+
+      <button mat-icon-button [matMenuTriggerFor]="productItemMenu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
     </div>
-    <mat-icon class="card-menu" (click)="toggle()" matSuffix>{{'more_vert'}}</mat-icon>
+  </div>
+  <div class="product-item-price">
+    <span>{{myitem.tomanPrice | number:'.0'}}</span>
+    <span class="mr-1" translate="CURRENCY.TOMAN"></span>
   </div>
 </div>
