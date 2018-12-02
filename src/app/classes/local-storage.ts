@@ -14,7 +14,7 @@ export class LocalStorageService {
     this.allKeysSaved.push(localStorageKey);
 
     if (value != undefined) localStorage.setItem(localStorageKey, JSON.stringify(value));
-    else localStorage.removeItem(localStorageName);
+    else localStorage.removeItem(localStorageKey);
   }
   get(localStorageName: string): any {
     const localStorageKey = this.getKey(localStorageName);
