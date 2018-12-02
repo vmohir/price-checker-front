@@ -2,6 +2,7 @@ import { Component, OnInit, Inject, EventEmitter, Output } from '@angular/core';
 import { ProductsService } from '@app/services/products.service';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
 import { DialogData } from '@app/interfaces';
+import { ComponentsParentComponent } from '@app/classes/components-parent.component';
 
 @Component({
   selector: 'app-newproduct',
@@ -29,18 +30,23 @@ export class NewproductComponent implements OnInit {
   selector: 'app-newproduct-dialog',
   templateUrl: './newproductdialog.component.html'
 })
-export class NewproductDialogComponent {
+export class NewproductDialogComponent extends ComponentsParentComponent {
   constructor(
     public dialogRef: MatDialogRef<NewproductDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: DialogData,
     private productservice: ProductsService
-  ) {}
+  ) {
+    super();
+  }
 
-  CancleClick(): void {
+  CancleClick() {
     this.dialogRef.close();
   }
 
-  OkClick(url: string): void {
-    this.productservice.addItem(url).subscribe();
+  OkClick(url: string) {
+    this.productservice
+      .addItem(url)
+      .pipe(this.reqPipe())
+      .subscribe();
   }
 }

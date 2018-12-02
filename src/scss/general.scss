@@ -31,3 +31,69 @@ header {
 footer {
   height: $footer-height;
 }
+
+button {
+  outline: none;
+  border: none;
+}
+
+i {
+  vertical-align: middle;
+}
+
+a {
+  text-decoration: none !important;
+  color: #333;
+  outline: none !important;
+  &:hover {
+    color: #222;
+  }
+}
+
+*:focus,
+a:focus,
+a:active,
+a:hover,
+a,
+input,
+textarea,
+button:focus,
+select,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 0 !important;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #666;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #999;
+  height: 50px;
+  border-radius: 5px;
+}
+
+p {
+  color: #444;
+  line-height: 20px;
+}
+
+li {
+  list-style: none;
+}
+
+ins {
+  text-decoration: none;
+}
+
+code {
+  direction: ltr;
+}

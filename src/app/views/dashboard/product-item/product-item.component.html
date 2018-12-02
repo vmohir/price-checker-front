@@ -4,7 +4,7 @@
     <span class="product-item-name col">{{myitem.name}}</span>
     <div class="product-item-menu col-auto">
       <mat-menu #productItemMenu="matMenu">
-        <button mat-menu-item (click)="deleteProduct()"><span translate="PRODUCT.DELETE"></span></button>
+        <button mat-menu-item (click)="deleteProduct()"><span class="text-danger" translate="PRODUCT.DELETE"></span></button>
       </mat-menu>
 
       <button mat-icon-button [matMenuTriggerFor]="productItemMenu">

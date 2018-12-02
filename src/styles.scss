@@ -16,6 +16,7 @@ $theme-colors: (
 @import 'scss/fonts.scss';
 
 // general components
+@import 'scss/ng-materials.scss';
 @import 'scss/loader.scss';
 
 .simple-notification {

@@ -1,0 +1,90 @@
+/* Angular material styles (rtl and customizations) */
+
+// inputs
+.mat-input-infix {
+  text-align: right !important;
+}
+
+.mat-form-field-label-wrapper {
+  left: initial !important;
+  right: 0 !important;
+  text-align: right !important;
+}
+
+.mat-form-field-label {
+  left: initial !important;
+  right: 0 !important;
+  transform-origin: top right !important;
+  overflow: visible !important;
+}
+
+// tooltip
+.mat-tooltip {
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.8);
+  direction: rtl;
+}
+
+.mat-tab-labels {
+  justify-content: center;
+  direction: ltr;
+}
+
+.mat-tab-label {
+  flex-grow: 1;
+  direction: rtl;
+}
+
+.mat-tab-body {
+  direction: ltr;
+}
+
+.mat-tab-body-content {
+  direction: rtl;
+}
+
+.mat-checkbox-inner-container {
+  margin-right: auto !important;
+  margin-left: 8px !important;
+}
+
+.mat-checkbox-layout {
+  white-space: normal !important;
+}
+
+label.mat-checkbox-layout {
+  margin-bottom: 0;
+}
+
+.mat-form-field-underline {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+mat-option {
+  height: auto !important;
+}
+
+.mat-radio-label {
+  margin-bottom: 0;
+}
+
+.mat-radio-label-content {
+  padding-left: 0 !important;
+  padding-right: 8px !important;
+}
+
+.mat-select-value {
+  overflow: visible;
+}
+
+mat-panel-description {
+  margin-left: 8px !important;
+}
+
+mat-expansion-panel {
+  position: relative;
+}
+
+.mat-button-toggle-label {
+  margin-bottom: 0;
+}
