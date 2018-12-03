@@ -9,8 +9,8 @@ import { ComponentsParentComponent } from '@app/classes/components-parent.compon
   styleUrls: ['./product-item.component.scss']
 })
 export class ProductItemComponent extends ComponentsParentComponent implements OnInit {
-  @Input()
-  myitem: ProductItem;
+  @Input() myitem: ProductItem;
+  currencies = this.constants.currencies;
   public show = false;
   constructor(private productservice: ProductsService) {
     super();

@@ -5,7 +5,7 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
 import { DashboardComponent } from './dashboard.component';
 import { ProductItemComponent } from './product-item/product-item.component';
 import { HeaderComponent } from './header/header.component';
-import { NewproductDialogComponent } from './newproduct/newproduct.component';
+import { NewproductDialogComponent } from './newproduct/new-product-dialog.component';
 import { FormsModule } from '@angular/forms';
 import {
   MatButtonModule,

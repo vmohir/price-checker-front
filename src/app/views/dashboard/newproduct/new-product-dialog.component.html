@@ -1,0 +1,12 @@
+<div class="new-product">
+  <div mat-dialog-content>
+    <h5>please enter URL of New Product </h5>
+    <mat-form-field class="w-100" dir="ltr">
+      <input [placeholder]="'PRODUCT.PRODUCT_URL_PH'|translate" matInput [(ngModel)]="data.url">
+    </mat-form-field>
+  </div>
+  <div class="float-right" mat-dialog-actions>
+    <button mat-button (click)="CancleClick()">Cancle</button>
+    <button mat-button (click)="OkClick(data.url)" [mat-dialog-close]="data.url" cdkFocusInitial>Ok</button>
+  </div>
+</div>

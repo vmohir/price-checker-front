@@ -13,6 +13,9 @@ export class ConstantsService {
     xl: 1200
   };
   readonly errorHandlerMessages: { [key: string]: ErrorHandlerMessages } = {};
+  currencies = {
+    IRR: 'CURRENCY.TOMAN'
+  };
 
   constructor() {}
 }

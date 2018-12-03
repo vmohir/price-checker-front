@@ -7,13 +7,14 @@
   },
   "ERROR": {
     "SHARED": {
-      "INTERNAL_SERVER_ERROR": {
-        "T": "خطا در دریافت اطلاعات",
+      "GENERAL_ERROR": {
+        "T": "خطا در برقراری ارتباط",
         "C": ""
       }
     }
   },
   "PRODUCT": {
-    "DELETE": "حذف از لیست"
+    "DELETE": "حذف از لیست",
+    "PRODUCT_URL_PH": "لینک محصول"
   }
 }

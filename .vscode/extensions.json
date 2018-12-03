@@ -3,14 +3,7 @@
   // Extension identifier format: ${publisher}.${name}. Example: vscode.csharp
 
   // List of extensions which should be recommended for users of this workspace.
-  "recommendations": [
-    "angular.ng-template",
-    "johnpapa.angular2",
-    "dbaeumer.vscode-eslint",
-    "xabikos.javascriptsnippets",
-    "christian-kohler.path-intellisense",
-    "esbenp.prettier-vscode"
-  ],
+  "recommendations": ["angular.ng-template", "johnpapa.angular2", "christian-kohler.path-intellisense", "esbenp.prettier-vscode"],
   // List of extensions recommended by VS Code that should not be recommended for users of this workspace.
   "unwantedRecommendations": []
 }
